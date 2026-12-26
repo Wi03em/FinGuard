@@ -1,0 +1,559 @@
+
+/* =====================================================
+   FINGUARD AI - GLOBAL THEME SYSTEM
+===================================================== */
+
+:root {
+  --theme-bg: #f4f5f1;
+  --theme-surface: #ffffff;
+  --theme-surface-soft: #f8faf8;
+  --theme-surface-hover: #edf4ef;
+  --theme-text: #263632;
+  --theme-text-secondary: #718078;
+  --theme-muted: #929e98;
+  --theme-border: #e3eae5;
+  --theme-primary: #16866b;
+  --theme-primary-dark: #116e57;
+  --theme-primary-soft: #eaf5ef;
+  --theme-sidebar-start: #064e45;
+  --theme-sidebar-middle: #0f766e;
+  --theme-sidebar-end: #a85a10;
+  --theme-sidebar-accent: #fbbf24;
+  --theme-button-text: #ffffff;
+  --theme-input-bg: #fbfcfb;
+  --theme-shadow: rgba(32, 64, 49, 0.07);
+  color-scheme: light;
+}
+
+/* CLAIR */
+
+:root[data-theme="light"] {
+  --theme-bg: #f4f5f1;
+  --theme-surface: #ffffff;
+  --theme-surface-soft: #f8faf8;
+  --theme-surface-hover: #edf4ef;
+  --theme-text: #263632;
+  --theme-text-secondary: #718078;
+  --theme-muted: #929e98;
+  --theme-border: #e3eae5;
+  --theme-primary: #16866b;
+  --theme-primary-dark: #116e57;
+  --theme-primary-soft: #eaf5ef;
+  --theme-sidebar-start: #064e45;
+  --theme-sidebar-middle: #0f766e;
+  --theme-sidebar-end: #a85a10;
+  --theme-sidebar-accent: #fbbf24;
+  --theme-input-bg: #fbfcfb;
+  --theme-shadow: rgba(32, 64, 49, 0.07);
+  color-scheme: light;
+}
+
+/* SOMBRE */
+
+:root[data-theme="dark"] {
+  --theme-bg: #111a19;
+  --theme-surface: #1b2725;
+  --theme-surface-soft: #202f2c;
+  --theme-surface-hover: #293b36;
+  --theme-text: #e8f0ec;
+  --theme-text-secondary: #b0c0b8;
+  --theme-muted: #8fa198;
+  --theme-border: #354640;
+  --theme-primary: #39b99a;
+  --theme-primary-dark: #23977b;
+  --theme-primary-soft: #203d35;
+  --theme-sidebar-start: #071f1c;
+  --theme-sidebar-middle: #0c4039;
+  --theme-sidebar-end: #65401d;
+  --theme-sidebar-accent: #f5c66a;
+  --theme-input-bg: #172320;
+  --theme-shadow: rgba(0, 0, 0, 0.2);
+  color-scheme: dark;
+}
+
+/* OCEAN */
+
+:root[data-theme="ocean"] {
+  --theme-bg: #edf5fa;
+  --theme-surface: #ffffff;
+  --theme-surface-soft: #f3f8fc;
+  --theme-surface-hover: #e2f1f8;
+  --theme-text: #203746;
+  --theme-text-secondary: #617f91;
+  --theme-muted: #829baa;
+  --theme-border: #d6e6ef;
+  --theme-primary: #087fa8;
+  --theme-primary-dark: #056687;
+  --theme-primary-soft: #e0f2f8;
+  --theme-sidebar-start: #073b5b;
+  --theme-sidebar-middle: #087fa8;
+  --theme-sidebar-end: #20a6a0;
+  --theme-sidebar-accent: #80e1e1;
+  --theme-input-bg: #f7fbfd;
+  --theme-shadow: rgba(24, 75, 105, 0.08);
+  color-scheme: light;
+}
+
+/* VIOLET */
+
+:root[data-theme="violet"] {
+  --theme-bg: #f5f1fa;
+  --theme-surface: #ffffff;
+  --theme-surface-soft: #faf7fd;
+  --theme-surface-hover: #f0e8f9;
+  --theme-text: #382b49;
+  --theme-text-secondary: #79688d;
+  --theme-muted: #9a8eaa;
+  --theme-border: #e8dff0;
+  --theme-primary: #8052b8;
+  --theme-primary-dark: #663b9b;
+  --theme-primary-soft: #f0e8fa;
+  --theme-sidebar-start: #30204f;
+  --theme-sidebar-middle: #68439a;
+  --theme-sidebar-end: #a65c91;
+  --theme-sidebar-accent: #e5b6f0;
+  --theme-input-bg: #fcfaff;
+  --theme-shadow: rgba(76, 47, 105, 0.08);
+  color-scheme: light;
+}
+
+/* AUTOMATIQUE : utilise les couleurs du thème système */
+
+:root[data-theme="auto"][data-resolved-theme="light"] {
+  --theme-bg: #f4f5f1;
+  --theme-surface: #ffffff;
+  --theme-surface-soft: #f8faf8;
+  --theme-surface-hover: #edf4ef;
+  --theme-text: #263632;
+  --theme-text-secondary: #718078;
+  --theme-muted: #929e98;
+  --theme-border: #e3eae5;
+  --theme-primary: #16866b;
+  --theme-primary-dark: #116e57;
+  --theme-primary-soft: #eaf5ef;
+  --theme-sidebar-start: #064e45;
+  --theme-sidebar-middle: #0f766e;
+  --theme-sidebar-end: #a85a10;
+  --theme-sidebar-accent: #fbbf24;
+  --theme-input-bg: #fbfcfb;
+  --theme-shadow: rgba(32, 64, 49, 0.07);
+  color-scheme: light;
+}
+
+:root[data-theme="auto"][data-resolved-theme="dark"] {
+  --theme-bg: #111a19;
+  --theme-surface: #1b2725;
+  --theme-surface-soft: #202f2c;
+  --theme-surface-hover: #293b36;
+  --theme-text: #e8f0ec;
+  --theme-text-secondary: #b0c0b8;
+  --theme-muted: #8fa198;
+  --theme-border: #354640;
+  --theme-primary: #39b99a;
+  --theme-primary-dark: #23977b;
+  --theme-primary-soft: #203d35;
+  --theme-sidebar-start: #071f1c;
+  --theme-sidebar-middle: #0c4039;
+  --theme-sidebar-end: #65401d;
+  --theme-sidebar-accent: #f5c66a;
+  --theme-input-bg: #172320;
+  --theme-shadow: rgba(0, 0, 0, 0.2);
+  color-scheme: dark;
+}
+
+/* =====================================================
+   GLOBAL BACKGROUNDS AND TEXT
+===================================================== */
+
+html,
+body,
+#root {
+  background: var(--theme-bg);
+  color: var(--theme-text);
+}
+
+body,
+.app-shell {
+  background: var(--theme-bg);
+  color: var(--theme-text);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.main-area,
+.dashboard-content {
+  background: var(--theme-bg);
+  color: var(--theme-text);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--theme-text);
+}
+
+p {
+  color: inherit;
+}
+
+/* =====================================================
+   MAIN SIDEBAR
+===================================================== */
+
+.sidebar {
+  background:
+    radial-gradient(
+      ellipse 130% 40% at 100% 100%,
+      color-mix(in srgb, var(--theme-sidebar-end) 90%, transparent) 0%,
+      transparent 75%
+    ),
+    linear-gradient(
+      175deg,
+      var(--theme-sidebar-start) 0%,
+      var(--theme-sidebar-middle) 52%,
+      var(--theme-sidebar-end) 100%
+    );
+}
+
+.nav-item.active {
+  color: var(--theme-sidebar-accent);
+}
+
+.nav-item.active::before {
+  background: var(--theme-sidebar-accent);
+}
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+.top-header {
+  background: var(--theme-surface);
+  color: var(--theme-text);
+  border-color: var(--theme-border);
+}
+
+.header-title h1 {
+  color: var(--theme-text);
+}
+
+.search-box {
+  background: var(--theme-input-bg);
+  border-color: var(--theme-border);
+  color: var(--theme-text-secondary);
+}
+
+.search-box input {
+  color: var(--theme-text);
+}
+
+.search-box input::placeholder {
+  color: var(--theme-muted);
+}
+
+.period-selector label {
+  border-color: var(--theme-border);
+  background: var(--theme-input-bg);
+}
+
+.period-selector select {
+  color: var(--theme-text);
+}
+
+/* =====================================================
+   BUTTONS
+===================================================== */
+
+.export-button,
+.settings-save-button {
+  background: linear-gradient(
+    125deg,
+    var(--theme-sidebar-start),
+    var(--theme-primary),
+    var(--theme-sidebar-end)
+  );
+  border-color: var(--theme-primary);
+  color: #ffffff;
+}
+
+.export-button:hover,
+.settings-save-button:hover {
+  background: var(--theme-primary-dark);
+  border-color: var(--theme-primary-dark);
+}
+
+.settings-reset-button {
+  background: var(--theme-surface);
+  color: var(--theme-text-secondary);
+  border-color: var(--theme-border);
+}
+
+.settings-reset-button:hover {
+  background: var(--theme-surface-hover);
+  border-color: var(--theme-primary);
+}
+
+/* =====================================================
+   COMMON CARDS AND PANELS
+===================================================== */
+
+.live-alerts-card,
+.settings-sidebar,
+.settings-content,
+.settings-service-card,
+.development-placeholder,
+.settings-threshold-card,
+[class*="metric-card"],
+[class*="account-card"],
+[class*="blockchain-card"],
+[class*="risk-card"],
+[class*="network-card"],
+[class*="analysis-card"],
+[class*="panel-card"] {
+  background-color: var(--theme-surface);
+  color: var(--theme-text);
+  border-color: var(--theme-border);
+  box-shadow: 0 3px 12px var(--theme-shadow);
+}
+
+/* Common soft surfaces */
+
+.live-alerts-table thead,
+.settings-threshold-card,
+.settings-risk-preview,
+.shap-details-row > td {
+  background: var(--theme-surface-soft);
+}
+
+/* =====================================================
+   TABLES
+===================================================== */
+
+.live-alerts-heading h3,
+.live-alerts-table th,
+.live-alerts-table td,
+.live-tx-id,
+.live-tx-time,
+.live-tx-amount,
+.live-tx-type,
+.live-tx-origin {
+  color: var(--theme-text);
+}
+
+.live-alerts-table th,
+.live-alerts-table td,
+.alerts-tabs,
+.live-alerts-footer {
+  border-color: var(--theme-border);
+}
+
+.live-alerts-table tbody tr:hover:not(.shap-details-row) {
+  background: var(--theme-surface-hover);
+}
+
+.live-alerts-table thead {
+  background: var(--theme-surface-soft);
+}
+
+.alerts-tab {
+  color: var(--theme-text-secondary);
+}
+
+.alerts-tab:hover,
+.alerts-tab.active {
+  color: var(--theme-primary);
+}
+
+.alerts-tab.active::after {
+  background: var(--theme-primary);
+}
+
+/* =====================================================
+   NETWORK SWITCHER
+===================================================== */
+
+.network-view-switcher {
+  background: var(--theme-surface-soft);
+  border-color: var(--theme-border);
+}
+
+.network-view-button {
+  color: var(--theme-text-secondary);
+}
+
+.network-view-button:hover,
+.network-view-button.active {
+  background: var(--theme-surface);
+  color: var(--theme-primary);
+}
+
+/* =====================================================
+   SETTINGS PAGE
+===================================================== */
+
+.settings-page {
+  color: var(--theme-text);
+}
+
+.settings-title-line svg,
+.settings-content-icon,
+.settings-section-icon,
+.settings-service-icon {
+  color: var(--theme-primary);
+}
+
+.settings-page-header > div:first-child > p,
+.settings-section-heading p,
+.settings-content-header p,
+.settings-field-description {
+  color: var(--theme-muted);
+}
+
+.settings-sidebar-label {
+  color: var(--theme-muted);
+}
+
+.settings-tab {
+  color: var(--theme-text-secondary);
+}
+
+.settings-tab:hover,
+.settings-tab.active {
+  color: var(--theme-primary);
+  background: var(--theme-primary-soft);
+}
+
+.settings-content-header {
+  border-color: var(--theme-border);
+}
+
+.settings-content-icon,
+.settings-section-icon,
+.settings-service-icon {
+  background: var(--theme-primary-soft);
+}
+
+.settings-field label,
+.settings-field-label,
+.settings-threshold-header p,
+.settings-risk-preview h4,
+.settings-service-info strong {
+  color: var(--theme-text-secondary);
+}
+
+.settings-field input,
+.settings-field select {
+  color: var(--theme-text);
+  background: var(--theme-input-bg);
+  border-color: var(--theme-border);
+}
+
+.settings-field input:focus,
+.settings-field select:focus {
+  border-color: var(--theme-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--theme-primary) 13%, transparent);
+}
+
+.settings-divider,
+.settings-toggle-row {
+  border-color: var(--theme-border);
+}
+
+.settings-switch.active {
+  background: var(--theme-primary);
+}
+
+.settings-threshold-card {
+  border-color: var(--theme-border);
+}
+
+.settings-range {
+  accent-color: var(--theme-primary);
+}
+
+.settings-security-note {
+  background: var(--theme-primary-soft);
+  color: var(--theme-primary);
+}
+
+.settings-security-note p {
+  color: var(--theme-text-secondary);
+}
+
+.settings-service-info > span {
+  color: var(--theme-muted);
+}
+
+.settings-success-message {
+  color: var(--theme-primary-dark);
+  background: var(--theme-primary-soft);
+  border-color: var(--theme-border);
+}
+
+/* =====================================================
+   FOCUS AND INTERACTION
+===================================================== */
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline-color: var(--theme-primary);
+}
+
+::selection {
+  background: var(--theme-primary);
+  color: #ffffff;
+}
+
+/* =====================================================
+   DARK MODE - EXTRA READABILITY
+===================================================== */
+
+:root[data-resolved-theme="dark"] .demo-banner {
+  background: #493c24;
+  color: #f4d69a;
+}
+
+:root[data-resolved-theme="dark"] .settings-info-note,
+:root[data-resolved-theme="dark"] .settings-demo-banner {
+  background: #3a3324;
+  border-color: #665333;
+  color: #e5c27e;
+}
+
+:root[data-resolved-theme="dark"] .live-risk-bar {
+  background: #35433f;
+}
+
+:root[data-resolved-theme="dark"] .action-details:hover,
+:root[data-resolved-theme="dark"] .action-details.selected {
+  background: var(--theme-surface-hover);
+  color: var(--theme-primary);
+}
+
+/* =====================================================
+   TRANSITIONS
+===================================================== */
+
+.app-shell,
+.sidebar,
+.top-header,
+.main-area,
+.dashboard-content,
+.live-alerts-card,
+.settings-sidebar,
+.settings-content,
+.settings-service-card,
+.settings-field input,
+.settings-field select,
+.settings-tab,
+.nav-item,
+.network-view-switcher,
+.network-view-button {
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
