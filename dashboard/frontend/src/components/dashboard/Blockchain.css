@@ -1,0 +1,735 @@
+
+/* =====================================================
+   FINGUARD AI - BLOCKCHAIN PAGE
+===================================================== */
+
+.blockchain-page {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  color: #263632;
+}
+
+/* HEADER */
+
+.blockchain-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+}
+
+.blockchain-heading h2 {
+  margin: 5px 0 7px;
+  font-size: 25px;
+  font-weight: 700;
+  color: #233b35;
+}
+
+.blockchain-description {
+  margin: 0;
+  font-size: 13px;
+  color: #84928d;
+}
+
+.blockchain-network-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border: 1px solid #e5eee9;
+  border-radius: 9px;
+  background: #f7fbf8;
+  color: #628076;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.blockchain-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #d99b37;
+}
+
+/* OVERVIEW */
+
+.blockchain-overview {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.blockchain-kpi {
+  min-height: 86px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 15px;
+  background: #fff;
+  border: 1px solid #e9efeb;
+  border-radius: 12px;
+}
+
+.blockchain-kpi-icon {
+  width: 39px;
+  height: 39px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  color: #218c73;
+  background: #e9f5ef;
+  border-radius: 10px;
+}
+
+.blockchain-kpi-icon.success {
+  color: #16866f;
+  background: #e8f5ef;
+}
+
+.blockchain-kpi-icon.danger {
+  color: #d35b5b;
+  background: #fff0ee;
+}
+
+.blockchain-kpi span {
+  display: block;
+  margin-bottom: 5px;
+  color: #89958f;
+  font-size: 11px;
+}
+
+.blockchain-kpi strong {
+  color: #263c35;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+/* CARDS */
+
+.blockchain-card {
+  min-width: 0;
+  padding: 19px;
+  background: #fff;
+  border: 1px solid #e8efeb;
+  border-radius: 13px;
+  box-shadow: 0 3px 12px rgba(30, 65, 52, 0.025);
+}
+
+.blockchain-card-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 19px;
+}
+
+.blockchain-card-title {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.blockchain-card-icon {
+  width: 37px;
+  height: 37px;
+  display: grid;
+  place-items: center;
+  color: #218c73;
+  background: #eaf5f0;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.blockchain-card-icon.risk-icon {
+  color: #c18b32;
+  background: #fff5e5;
+}
+
+.blockchain-card-title h3 {
+  margin: 0 0 4px;
+  color: #2b4039;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.blockchain-card-title p {
+  margin: 0;
+  color: #929e98;
+  font-size: 11px;
+}
+
+/* MAIN GRID */
+
+.blockchain-main-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(290px, 0.85fr);
+  gap: 17px;
+  align-items: stretch;
+}
+
+/* LEDGER */
+
+.ledger-record-count {
+  padding: 6px 9px;
+  border-radius: 7px;
+  background: #f0f6f2;
+  color: #668276;
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.blockchain-filters {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.blockchain-search {
+  min-width: 0;
+  flex: 1;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px;
+  border: 1px solid #e6ece8;
+  border-radius: 8px;
+  color: #91a099;
+}
+
+.blockchain-search input {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #34463f;
+  font-size: 11px;
+}
+
+.blockchain-search input::placeholder {
+  color: #a1aca6;
+}
+
+.blockchain-filters select {
+  height: 36px;
+  max-width: 145px;
+  padding: 0 9px;
+  border: 1px solid #e6ece8;
+  border-radius: 8px;
+  background: #fff;
+  color: #61736a;
+  outline: none;
+  font-size: 11px;
+}
+
+.blockchain-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.blockchain-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.blockchain-table th {
+  padding: 11px 9px;
+  border-bottom: 1px solid #edf1ee;
+  color: #9aa69f;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.blockchain-table td {
+  padding: 13px 9px;
+  border-bottom: 1px solid #f0f3f1;
+  color: #53665d;
+  font-size: 11px;
+}
+
+.blockchain-table tbody tr {
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.blockchain-table tbody tr:hover {
+  background: #f7faf8;
+}
+
+.blockchain-table tbody tr.selected {
+  background: #edf6f1;
+}
+
+.ledger-transaction {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.ledger-transaction strong {
+  color: #31574a;
+  font-size: 11px;
+}
+
+.ledger-transaction span {
+  color: #9aa69f;
+  font-size: 10px;
+}
+
+.ledger-block {
+  font-weight: 600;
+}
+
+.ledger-amount {
+  font-weight: 600;
+  color: #40584d !important;
+}
+
+.ledger-risk {
+  display: inline-flex;
+  padding: 5px 7px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.ledger-risk.low {
+  color: #16866f;
+  background: #e8f5ef;
+}
+
+.ledger-risk.medium {
+  color: #b7812d;
+  background: #fff4e2;
+}
+
+.ledger-risk.high {
+  color: #cc5555;
+  background: #fff0ee;
+}
+
+.ledger-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.ledger-status > span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.ledger-status.confirmed {
+  color: #16866f;
+  background: #eaf6f0;
+}
+
+.ledger-status.pending {
+  color: #b7812d;
+  background: #fff5e6;
+}
+
+.blockchain-empty {
+  padding: 25px !important;
+  text-align: center;
+  color: #9aa69f !important;
+}
+
+.blockchain-table-hint {
+  margin: 12px 0 0;
+  color: #9aa69f;
+  font-size: 10px;
+}
+
+/* RISK CARD */
+
+.blockchain-risk-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.risk-selected-transaction {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 12px;
+  border: 1px solid #edf1ee;
+  border-radius: 9px;
+  background: #fafcfb;
+}
+
+.risk-selected-transaction > span {
+  color: #9aa69f;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+}
+
+.risk-selected-transaction strong {
+  color: #355c4e;
+  font-size: 13px;
+}
+
+.risk-selected-transaction p {
+  margin: 0;
+  color: #89968f;
+  font-size: 10px;
+}
+
+.risk-score-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px 0 13px;
+}
+
+.risk-score-circle {
+  width: 180px;
+  height: 180px;
+  position: relative;
+}
+
+.risk-score-circle svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.risk-circle-background {
+  fill: none;
+  stroke: #edf1ee;
+  stroke-width: 11;
+}
+
+.risk-circle-progress {
+  fill: none;
+  stroke: #199b76;
+  stroke-width: 11;
+  stroke-linecap: round;
+  transition: stroke-dasharray 0.35s ease;
+}
+
+.risk-score-display.medium .risk-circle-progress {
+  stroke: #e5a53c;
+}
+
+.risk-score-display.high .risk-circle-progress {
+  stroke: #d94c53;
+}
+
+.risk-score-value {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 3px;
+}
+
+.risk-score-value strong {
+  color: #263d34;
+  font-size: 43px;
+  font-weight: 750;
+}
+
+.risk-score-value span {
+  align-self: center;
+  margin-top: 14px;
+  color: #9aa69f;
+  font-size: 12px;
+}
+
+.risk-score-label {
+  margin-top: 12px;
+  padding: 7px 12px;
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.risk-score-label.low {
+  color: #16866f;
+  background: #e8f5ef;
+}
+
+.risk-score-label.medium {
+  color: #b7812d;
+  background: #fff4e2;
+}
+
+.risk-score-label.high {
+  color: #cc5555;
+  background: #fff0ee;
+}
+
+.risk-score-display > p {
+  margin: 8px 0 0;
+  color: #929e98;
+  font-size: 10px;
+}
+
+.risk-score-scale {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 12px 0;
+  border-top: 1px solid #edf1ee;
+  border-bottom: 1px solid #edf1ee;
+}
+
+.risk-score-scale > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #77877f;
+  font-size: 10px;
+}
+
+.risk-score-scale strong {
+  margin-left: auto;
+  color: #596c62;
+  font-size: 10px;
+}
+
+.scale-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.scale-dot.low {
+  background: #199b76;
+}
+
+.scale-dot.medium {
+  background: #e5a53c;
+}
+
+.scale-dot.high {
+  background: #d94c53;
+}
+
+.risk-amount-info {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 0;
+  color: #87948d;
+  font-size: 10px;
+}
+
+.risk-amount-info strong {
+  color: #385449;
+  font-size: 11px;
+}
+
+.risk-model-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 8px;
+  background: #f3f7f5;
+  color: #71857a;
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+.risk-model-note svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* PROOF DETAILS */
+
+.blockchain-proof-card {
+  padding: 20px;
+}
+
+.proof-details-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.proof-detail {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 13px;
+  border: 1px solid #edf1ee;
+  border-radius: 9px;
+  background: #fcfdfc;
+}
+
+.proof-detail > span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #96a29b;
+  font-size: 10px;
+}
+
+.proof-detail > strong {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: #3c574b;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.proof-hash strong {
+  font-family: monospace;
+  font-size: 10px;
+}
+
+.blockchain-integrity-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 15px;
+  padding: 13px;
+  border: 1px solid #e6eee9;
+  border-radius: 9px;
+  background: #f5f9f6;
+  color: #21866e;
+}
+
+.blockchain-integrity-note svg {
+  flex-shrink: 0;
+}
+
+.blockchain-integrity-note strong {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 11px;
+}
+
+.blockchain-integrity-note p {
+  margin: 0;
+  color: #819087;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.blockchain-disclaimer {
+  margin: -5px 0 0;
+  color: #9aa69f;
+  font-size: 10px;
+  text-align: center;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1150px) {
+  .blockchain-main-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .blockchain-risk-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 20px;
+  }
+
+  .blockchain-risk-card > .blockchain-card-heading {
+    grid-column: 1 / -1;
+  }
+
+  .risk-selected-transaction {
+    grid-column: 1 / -1;
+  }
+
+  .risk-score-display {
+    grid-row: span 3;
+  }
+}
+
+@media (max-width: 850px) {
+  .blockchain-overview {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .blockchain-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 600px) {
+  .blockchain-page {
+    gap: 14px;
+  }
+
+  .blockchain-overview {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .blockchain-kpi {
+    padding: 11px;
+    gap: 9px;
+  }
+
+  .blockchain-kpi-icon {
+    width: 33px;
+    height: 33px;
+  }
+
+  .blockchain-kpi span {
+    font-size: 9px;
+  }
+
+  .blockchain-kpi strong {
+    font-size: 17px;
+  }
+
+  .blockchain-card {
+    padding: 13px;
+  }
+
+  .blockchain-filters {
+    flex-direction: column;
+  }
+
+  .blockchain-filters select {
+    max-width: none;
+  }
+
+  .blockchain-risk-card {
+    display: flex;
+  }
+
+  .proof-details-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .blockchain-card-heading {
+    align-items: flex-start;
+  }
+
+  .blockchain-card-title h3 {
+    font-size: 12px;
+  }
+
+  .blockchain-card-title p {
+    font-size: 10px;
+  }
+}
