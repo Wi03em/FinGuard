@@ -1,5 +1,4 @@
-
-import { useState } from "react";
+﻿import { useState } from "react";
 
 import {
   ShieldCheck,
@@ -19,8 +18,9 @@ export default function Login({ onLogin }) {
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [message, setMessage] = useState("");
+  const [loading, setLoading] = useState(false);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setMessage("");
 
@@ -29,19 +29,19 @@ export default function Login({ onLogin }) {
       return;
     }
 
-    if (onLogin) {
-      onLogin({ email, password });
-      return;
+    try {
+      setLoading(true);
+      await onLogin({ email: email.trim(), password });
+    } catch (error) {
+      setMessage(error.message || "Échec de la connexion.");
+    } finally {
+      setLoading(false);
     }
-
-    setMessage(
-      "L'authentification sera activée après la connexion au backend."
-    );
   };
 
   const handleForgotPassword = () => {
     setMessage(
-      "La récupération du mot de passe sera disponible après l'intégration du service d'authentification."
+      "La récupération du mot de passe n'est pas encore disponible."
     );
   };
 
@@ -92,20 +92,20 @@ export default function Login({ onLogin }) {
                   onChange={(e) => setEmail(e.target.value)}
                   autoComplete="username"
                   required
+                  disabled={loading}
                 />
               </div>
             </div>
 
             <div className="login-field">
               <div className="login-password-label">
-                <label htmlFor="login-password">
-                  Mot de passe
-                </label>
+                <label htmlFor="login-password">Mot de passe</label>
 
                 <button
                   type="button"
                   className="login-forgot-button"
                   onClick={handleForgotPassword}
+                  disabled={loading}
                 >
                   Mot de passe oublié ?
                 </button>
@@ -122,6 +122,7 @@ export default function Login({ onLogin }) {
                   onChange={(e) => setPassword(e.target.value)}
                   autoComplete="current-password"
                   required
+                  disabled={loading}
                 />
 
                 <button
@@ -133,6 +134,7 @@ export default function Login({ onLogin }) {
                       ? "Masquer le mot de passe"
                       : "Afficher le mot de passe"
                   }
+                  disabled={loading}
                 >
                   {showPassword ? (
                     <EyeOff size={18} />
@@ -144,7 +146,7 @@ export default function Login({ onLogin }) {
             </div>
 
             {message && (
-              <div className="login-message">
+              <div className="login-message" role="alert">
                 <AlertCircle size={17} />
                 <span>{message}</span>
               </div>
@@ -153,9 +155,10 @@ export default function Login({ onLogin }) {
             <button
               type="submit"
               className="login-submit-button"
+              disabled={loading}
             >
-              <span>Se connecter</span>
-              <ArrowRight size={18} />
+              <span>{loading ? "Connexion en cours..." : "Se connecter"}</span>
+              {!loading && <ArrowRight size={18} />}
             </button>
           </form>
 

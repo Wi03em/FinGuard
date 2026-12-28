@@ -2,11 +2,6 @@
 import { Fragment, useMemo, useState } from "react";
 import { Ban, Check, FileText } from "lucide-react";
 
-import {
-  initialTransactions,
-  alertTabCounts,
-} from "../../data/alertsData";
-
 function getRiskLevel(score) {
   if (score >= 75) {
     return { label: "Élevé", className: "risk-high" };
@@ -25,6 +20,7 @@ function getStatusClass(status) {
       return "transaction-blocked";
     case "Approuvée":
       return "transaction-approved";
+    case "À examiner":
     case "En revue":
       return "transaction-review";
     case "Enrayée":
@@ -36,11 +32,11 @@ function getStatusClass(status) {
 
 function belongsToTab(transaction, tab) {
   if (tab === "critical") {
-    return transaction.score >= 75;
+    return Number(transaction.score) >= 75;
   }
 
   if (tab === "pending") {
-    return transaction.status === "En revue";
+    return ["À examiner", "En revue"].includes(transaction.status);
   }
 
   if (tab === "processed") {
@@ -53,38 +49,48 @@ function belongsToTab(transaction, tab) {
 }
 
 function formatAmount(amount) {
-  return `${Number(amount).toLocaleString("fr-FR")} TND`;
+  return Number(amount).toLocaleString("fr-FR", {
+    maximumFractionDigits: 2,
+  });
 }
 
 export default function AlertsTable({
-  transactions = initialTransactions,
+  transactions = [],
   onUpdateTransaction = () => {},
 }) {
   const [activeTab, setActiveTab] = useState("all");
   const [expandedId, setExpandedId] = useState(null);
 
-  const tabs = [
+  const tabs = useMemo(() => [
     {
       id: "all",
       label: "Toutes les alertes",
-      count: alertTabCounts.all,
+      count: transactions.length,
     },
     {
       id: "critical",
       label: "Critiques",
-      count: alertTabCounts.critical,
+      count: transactions.filter((transaction) =>
+        Number(transaction.score) >= 75
+      ).length,
     },
     {
       id: "pending",
       label: "En attente",
-      count: alertTabCounts.pending,
+      count: transactions.filter((transaction) =>
+        ["À examiner", "En revue"].includes(transaction.status)
+      ).length,
     },
     {
       id: "processed",
       label: "Traitées",
-      count: alertTabCounts.processed,
+      count: transactions.filter((transaction) =>
+        ["Bloquée", "Approuvée", "Enrayée"].includes(
+          transaction.status
+        )
+      ).length,
     },
-  ];
+  ], [transactions]);
 
   const filteredTransactions = useMemo(() => {
     return transactions.filter((transaction) =>
@@ -136,10 +142,10 @@ export default function AlertsTable({
             <tr>
               <th>ID TX</th>
               <th>Heure</th>
-              <th>Montant</th>
+              <th>Montant (unités)</th>
               <th>Type</th>
               <th>Score de Risque</th>
-              <th>Origine</th>
+              <th>Compte origine</th>
               <th>Statut</th>
               <th>Actions</th>
             </tr>
@@ -148,13 +154,14 @@ export default function AlertsTable({
           <tbody>
             {filteredTransactions.length > 0 ? (
               filteredTransactions.map((transaction) => {
-                const risk = getRiskLevel(transaction.score);
+                const score = Number(transaction.score);
+                const risk = getRiskLevel(score);
 
                 return (
                   <Fragment key={transaction.id}>
                     <tr>
                       <td className="live-tx-id">
-                        #{transaction.id.replace(/^#/, "")}
+                        #{String(transaction.id).replace(/^#/, "")}
                       </td>
 
                       <td className="live-tx-time">
@@ -175,7 +182,7 @@ export default function AlertsTable({
                             <div
                               className={`live-risk-fill ${risk.className}`}
                               style={{
-                                width: `${transaction.score}%`,
+                                width: `${Math.min(100, Math.max(0, score))}%`,
                               }}
                             />
                           </div>
@@ -183,7 +190,7 @@ export default function AlertsTable({
                           <span
                             className={`live-risk-score ${risk.className}`}
                           >
-                            {transaction.score}%
+                            {score.toFixed(2)}%
                           </span>
 
                           <span
@@ -214,10 +221,7 @@ export default function AlertsTable({
                             type="button"
                             className="action-button action-block"
                             onClick={() =>
-                              updateTransaction(
-                                transaction.id,
-                                "Bloquée"
-                              )
+                              updateTransaction(transaction.id, "Bloquée")
                             }
                             title="Bloquer la transaction"
                           >
@@ -229,10 +233,7 @@ export default function AlertsTable({
                             type="button"
                             className="action-button action-approve"
                             onClick={() =>
-                              updateTransaction(
-                                transaction.id,
-                                "Approuvée"
-                              )
+                              updateTransaction(transaction.id, "Approuvée")
                             }
                             title="Approuver la transaction"
                           >
@@ -243,17 +244,13 @@ export default function AlertsTable({
                           <button
                             type="button"
                             className={`action-button action-details ${
-                              expandedId === transaction.id
-                                ? "selected"
-                                : ""
+                              expandedId === transaction.id ? "selected" : ""
                             }`}
-                            onClick={() =>
-                              toggleDetails(transaction.id)
-                            }
-                            title="Afficher les détails SHAP"
+                            onClick={() => toggleDetails(transaction.id)}
+                            title="Afficher les détails de la transaction"
                           >
                             <FileText size={11} />
-                            Détails SHAP
+                            Détails
                           </button>
                         </div>
                       </td>
@@ -264,17 +261,26 @@ export default function AlertsTable({
                         <td colSpan={8}>
                           <div className="shap-details-content">
                             <strong>
-                              Explication du risque — #{transaction.id.replace(/^#/, "")}
+                              Détails de la transaction — #
+                              {String(transaction.id).replace(/^#/, "")}
                             </strong>
 
-                            <p>{transaction.explanation}</p>
+                            {transaction.explanation ? (
+                              <p>{transaction.explanation}</p>
+                            ) : (
+                              <p>
+                                Aucune explication SHAP n'est actuellement
+                                fournie par l'API.
+                              </p>
+                            )}
 
                             <span>
-                              Score du modèle : {transaction.score}%
+                              Score du modèle : {score.toFixed(2)}%
                             </span>
 
                             <span>
-                              Facteurs présentés à titre de démonstration.
+                              Compte destination :{" "}
+                              {transaction.destination || "Non disponible"}
                             </span>
                           </div>
                         </td>
@@ -299,8 +305,13 @@ export default function AlertsTable({
           {filteredTransactions.length} transaction(s) affichée(s)
         </span>
 
-        <span>Données de démonstration</span>
+        <span>Données issues de PostgreSQL</span>
       </div>
+
+      <p className="text-sm">
+        Les changements de statut effectués ici sont locaux à l'interface
+        et ne sont pas encore enregistrés dans PostgreSQL.
+      </p>
     </section>
   );
 }

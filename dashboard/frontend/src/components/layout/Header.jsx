@@ -1,13 +1,13 @@
-
-import {
+﻿import {
   Search,
   Download,
   ChevronDown,
+  LogOut,
 } from "lucide-react";
 
 import { usePreferences } from "../../context/usePreferences.js";
 
-export default function Header({ onExport }) {
+export default function Header({ onExport, onLogout }) {
   const { t } = usePreferences();
 
   return (
@@ -55,6 +55,16 @@ export default function Header({ onExport }) {
         >
           <Download size={14} />
           {t("exportReport")}
+        </button>
+
+        <button
+          type="button"
+          className="export-button"
+          onClick={onLogout}
+          title="Déconnexion"
+        >
+          <LogOut size={14} />
+          Déconnexion
         </button>
       </div>
     </header>

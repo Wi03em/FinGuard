@@ -1,6 +1,5 @@
 
-import { useState } from "react";
-
+import { useEffect, useState } from "react";
 import {
   Activity,
   Database,
@@ -21,7 +20,6 @@ import Accounts from "./components/dashboard/Accounts";
 import Blockchain from "./components/dashboard/Blockchain";
 import Settings from "./components/dashboard/Settings";
 
-import { initialTransactions } from "./data/alertsData";
 import { generateReportPdf } from "./utils/generateReportPdf";
 
 const pageTitles = {
@@ -31,95 +29,68 @@ const pageTitles = {
   network: "Réseau",
   analysis: "Analyse ML / SHAP",
   blockchain: "Blockchain (Preuves)",
-  simulator: "Simulateur",
   settings: "Paramètres",
 };
-
-const metrics = [
-  {
-    title: "DÉBIT DE TRANSACTIONS",
-    value: "420",
-    unit: "tx/s",
-    icon: Activity,
-    color: "#16866f",
-    change: "+4,2 %",
-    description: "vs période précédente",
-    data: [
-      { value: 280 },
-      { value: 310 },
-      { value: 295 },
-      { value: 350 },
-      { value: 330 },
-      { value: 390 },
-      { value: 420 },
-    ],
-  },
-  {
-    title: "VOLUME ANALYSÉ (24H)",
-    value: "142 850",
-    unit: "transactions",
+const metricPresentation = {
+  "Transactions reçues": {
     icon: Database,
-    color: "#4285c5",
-    change: "+1,8 %",
-    description: "vs période précédente",
-    data: [
-      { value: 100 },
-      { value: 125 },
-      { value: 118 },
-      { value: 150 },
-      { value: 145 },
-      { value: 175 },
-      { value: 190 },
-    ],
+    color: "#16866f",
   },
-  {
-    title: "FONDS SÉCURISÉS",
-    value: "485 200",
-    unit: "TND",
+  "Transactions analysées": {
+    icon: Activity,
+    color: "#4285c5",
+  },
+  "Fraudes détectées par l'IA": {
     icon: ShieldCheck,
     color: "#c18b32",
-    change: "Blocages simulés",
-    description: "montant des transactions bloquées",
-    data: [
-      { value: 60 },
-      { value: 75 },
-      { value: 70 },
-      { value: 95 },
-      { value: 90 },
-      { value: 115 },
-      { value: 130 },
-    ],
   },
-  {
-    title: "LATENCE D'INFÉRENCE",
-    value: "182",
-    unit: "ms",
+  "Taux de prédictions positives": {
     icon: Gauge,
     color: "#8b6bc0",
-    change: "F1 : 0,985",
-    description: "score d'évaluation du modèle",
-    secondary: "F1 issu de l'évaluation hors ligne",
-    data: [
-      { value: 230 },
-      { value: 215 },
-      { value: 220 },
-      { value: 195 },
-      { value: 205 },
-      { value: 190 },
-      { value: 182 },
-    ],
   },
-];
+  "Transactions sans score IA": {
+    icon: Database,
+    color: "#64748b",
+  },
+};
+
 
 export default function App() {
-  const [isDemoMode, setIsDemoMode] = useState(false);
+  const [token, setToken] = useState(() => sessionStorage.getItem("finguard_token"));
 
   const [activePage, setActivePage] = useState("overview");
   const [notice, setNotice] = useState("");
   const [networkView, setNetworkView] = useState("graph");
 
-  const [alertTransactions, setAlertTransactions] =
-    useState(initialTransactions);
+  async function handleLogin({ email, password }) {
+    const response = await fetch("/api/auth/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, password }),
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.detail || "Identifiants incorrects.");
+    }
+
+    sessionStorage.setItem("finguard_token", data.access_token);
+    setToken(data.access_token);
+  }
+
+  function handleLogout() {
+    sessionStorage.removeItem("finguard_token");
+    setToken(null);
+    setMetrics([]);
+    setAlertTransactions([]);
+    setMetricsError("");
+    setAlertsError("");
+  }
+
+  const [alertTransactions, setAlertTransactions] = useState([]);
+  const [alertsLoading, setAlertsLoading] = useState(true);
+  const [alertsError, setAlertsError] = useState("");
 
   function handleUpdateAlert(id, newStatus) {
     setAlertTransactions((currentTransactions) =>
@@ -130,7 +101,96 @@ export default function App() {
       )
     );
   }
+  const [metrics, setMetrics] = useState([]);
+const [metricsLoading, setMetricsLoading] = useState(true);
+const [metricsError, setMetricsError] = useState("");
 
+useEffect(() => {
+  async function fetchMetrics() {
+    if (!token) {
+      setMetricsLoading(false);
+      return;
+    }
+
+    try {
+      setMetricsLoading(true);
+      setMetricsError("");
+
+      const response = await fetch("/api/metrics", {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+
+      if (response.status === 401) {
+        handleLogout();
+        return;
+      }
+
+      if (!response.ok) {
+        throw new Error(`Erreur API : ${response.status}`);
+      }
+
+      const data = await response.json();
+
+      const formattedMetrics = data.map((item) => ({
+        ...item,
+        ...(metricPresentation[item.title] || {}),
+        unit: "",
+        data: [],
+        change: "Données PostgreSQL",
+        description: "Indicateur calculé par le backend",
+      }));
+
+      setMetrics(formattedMetrics);
+    } catch (error) {
+      console.error("Erreur de récupération des KPI :", error);
+      setMetricsError(
+        "Impossible de récupérer les indicateurs. Vérifiez que PostgreSQL et l'API sont démarrés."
+      );
+    } finally {
+      setMetricsLoading(false);
+    }
+  }
+
+  fetchMetrics();
+}, [token]);
+useEffect(() => {
+  async function fetchAlerts() {
+    if (!token) {
+      setAlertsLoading(false);
+      return;
+    }
+
+    try {
+      setAlertsLoading(true);
+      setAlertsError("");
+
+      const response = await fetch("/api/alerts", {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+
+      if (response.status === 401) {
+        handleLogout();
+        return;
+      }
+
+      if (!response.ok) {
+        throw new Error(`Erreur API : ${response.status}`);
+      }
+
+      const data = await response.json();
+      setAlertTransactions(data);
+    } catch (error) {
+      console.error("Erreur de récupération des alertes :", error);
+      setAlertsError(
+        "Impossible de récupérer les alertes depuis PostgreSQL."
+      );
+    } finally {
+      setAlertsLoading(false);
+    }
+  }
+
+  fetchAlerts();
+}, [token]);
   // Génération du rapport PDF complet.
   function handleExport() {
     try {
@@ -155,10 +215,8 @@ export default function App() {
 
   // Accès au mode démonstration uniquement.
   // L'authentification réelle sera intégrée avec le backend.
-  if (!isDemoMode) {
-    return (
-      <Login onDemoAccess={() => setIsDemoMode(true)} />
-    );
+  if (!token) {
+    return <Login onLogin={handleLogin} />;
   }
 
   const showMetrics = activePage === "overview";
@@ -176,11 +234,12 @@ export default function App() {
       />
 
       <div className="main-area">
-        <Header onExport={handleExport} />
+        <Header onExport={handleExport} onLogout={handleLogout} />
 
         <div className="demo-banner">
-          Mode démonstration : accès sans authentification backend.
-          Toutes les données affichées sont simulées.
+          Session administrateur authentifiée. Les indicateurs et alertes
+          proviennent de PostgreSQL ; certaines sections utilisent encore
+          des données de démonstration.
         </div>
 
         <main className="dashboard-content">
@@ -200,12 +259,20 @@ export default function App() {
 
           {showMetrics && (
             <section className="metrics-grid">
-              {metrics.map((metric) => (
-                <MetricCard
-                  key={metric.title}
-                  {...metric}
-                />
-              ))}
+              {metricsLoading ? (
+                <p>Chargement des indicateurs...</p>
+              ) : metricsError ? (
+                <p className="api-error" role="alert">
+                  {metricsError}
+                </p>
+              ) : (
+                metrics.map((metric) => (
+                  <MetricCard
+                    key={metric.title}
+                    {...metric}
+                  />
+                ))
+              )}
             </section>
           )}
 
@@ -213,10 +280,18 @@ export default function App() {
 
           {showAlerts && (
             <section className="overview-alerts-section">
-              <AlertsTable
-                transactions={alertTransactions}
-                onUpdateTransaction={handleUpdateAlert}
-              />
+              {alertsLoading ? (
+                <p>Chargement des alertes...</p>
+              ) : alertsError ? (
+                <p className="api-error" role="alert">
+                  {alertsError}
+                </p>
+              ) : (
+                <AlertsTable
+                  transactions={alertTransactions}
+                  onUpdateTransaction={handleUpdateAlert}
+                />
+              )}
             </section>
           )}
 
@@ -273,7 +348,9 @@ export default function App() {
             </section>
           )}
 
-          {showBlockchain && <Blockchain />}
+          {showBlockchain && (
+            <Blockchain token={token} alerts={alertTransactions} />
+          )}
 
           {showSettings && <Settings />}
 

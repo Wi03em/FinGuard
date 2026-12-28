@@ -32,3 +32,26 @@ blockchain/cache/
 # Operating system
 .DS_Store
 Thumbs.db
+
+# Local environments and generated data
+.venv-*/
+checkpoints/
+*.backup
+*.backup-*
+app_backup.py
+
+# Local blockchain deployment
+
+# Local environments and generated data
+.venv-spark-test/
+checkpoints/
+*.backup
+*.backup-*
+app_backup.py
+
+# Local configuration
+.env
+.env.*
+!.env.example
+
+dashboard/services/*_backup.py
